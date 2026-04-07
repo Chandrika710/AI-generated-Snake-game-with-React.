@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "VT323", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-pixel: "Press Start 2P", cursive;
+
+  --color-cyan: #00ffff;
+  --color-magenta: #ff00ff;
+  --color-yellow: #ffff00;
+}
+
+@layer base {
+  body {
+    @apply bg-black text-cyan selection:bg-magenta selection:text-black overflow-hidden;
+    font-smooth: never;
+    -webkit-font-smoothing: none;
+  }
+}
+
+@layer components {
+  .glitch-border {
+    @apply border-2 border-cyan shadow-[2px_2px_0_#ff00ff,-2px_-2px_0_#00ffff];
+  }
+  
+  .jarring-button {
+    @apply relative px-4 py-2 bg-black border-2 border-cyan text-cyan font-pixel text-[10px] uppercase transition-all hover:bg-cyan hover:text-black hover:shadow-[4px_4px_0_#ff00ff] active:translate-x-1 active:translate-y-1 active:shadow-none;
+  }
+
+  .magenta-button {
+    @apply border-magenta text-magenta hover:bg-magenta hover:text-black hover:shadow-[4px_4px_0_#00ffff];
+  }
+
+  .static-noise {
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    right: -50%;
+    bottom: -50%;
+    width: 200%;
+    height: 200%;
+    background: transparent url('http://assets.iceable.com/img/noise-transparent.png') repeat;
+    background-image: url('https://media.giphy.com/media/oEI9uWUqnW9Fe/giphy.gif');
+    background-size: 100px 100px;
+    opacity: .05;
+    visibility: visible;
+    z-index: 100;
+    pointer-events: none;
+  }
+
+  .screen-tear {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .screen-tear::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(transparent 50%, rgba(0, 255, 255, 0.05) 50%);
+    background-size: 100% 4px;
+    z-index: 10;
+    pointer-events: none;
+  }
+}
+
+@keyframes noise-anim {
+  0% { transform: translate(0,0) }
+  10% { transform: translate(-5%,-5%) }
+  20% { transform: translate(-10%,5%) }
+  30% { transform: translate(5%,-10%) }
+  40% { transform: translate(-5%,15%) }
+  50% { transform: translate(-10%,5%) }
+  60% { transform: translate(15%,0) }
+  70% { transform: translate(0,10%) }
+  80% { transform: translate(-15%,0) }
+  90% { transform: translate(10%,5%) }
+  100% { transform: translate(5%,0) }
+}
+
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('https://res.cloudinary.com/dn7v96h6t/image/upload/v1617195438/noise_v9v9v9.png');
+  opacity: 0.1;
+  pointer-events: none;
+  z-index: 9999;
+  animation: noise-anim 0.2s infinite;
+}
+
+.glitch-container {
+  animation: glitch-skew 1s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-skew {
+  0% { transform: skew(0deg); }
+  20% { transform: skew(-1deg); }
+  40% { transform: skew(1deg); }
+  60% { transform: skew(-0.5deg); }
+  80% { transform: skew(0.5deg); }
+  100% { transform: skew(0deg); }
+}
+
+
